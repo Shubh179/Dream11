@@ -1,0 +1,26 @@
+{
+  "off-side": {
+    "video": "/replays/cricket-off-side.mp4",
+    "changeAt": 3.6,
+    "ballAt": 8.3,
+    "resultAt": 10.2,
+    "actualDelivery": "Wide yorker outside off stump",
+    "outcome": "Bumrah delivers a wide yorker. Marsh guides it to Short Third."
+  },
+  "leg-side": {
+    "video": "/replays/cricket-leg-side.mp4",
+    "changeAt": 3.6,
+    "ballAt": 8.3,
+    "resultAt": 10.2,
+    "actualDelivery": "Bouncer into the body",
+    "outcome": "Bumrah bowls a bouncer. Marsh pulls to Rinku at Deep Square Leg."
+  },
+  "point": {
+    "video": "/replays/cricket-point.mp4",
+    "changeAt": 3.6,
+    "ballAt": 8.3,
+    "resultAt": 10.2,
+    "actualDelivery": "Full ball angled across off stump",
+    "outcome": "Bumrah bowls full outside off. Hardik stops the drive at Cover."
+  }
+}
