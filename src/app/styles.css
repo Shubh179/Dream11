@@ -340,9 +340,6 @@ h2{font-size:16px;line-height:1.3;letter-spacing:-.015em}
   .with-tactical-box .tv-replay{grid-area:2/1/3/-1;justify-self:center}
 }
 @media(max-width:480px){
-  .field-stage-youtube .map-cue{grid-column:1/-1}
-  .field-stage-youtube .youtube-replay{grid-column:1/-1;grid-row:2;width:min(calc(100% - 18px),300px)}
-  .field-stage-youtube .arena{grid-row:3}
   .with-tactical-box .map-cue{grid-area:1/1}
 }
 @media(max-width:480px){
@@ -354,4 +351,104 @@ h2{font-size:16px;line-height:1.3;letter-spacing:-.015em}
   .arena[data-sport="kabaddi"] .marker-label{top:50%;left:auto;right:calc(100% + 4px);transform:translateY(-50%);text-align:right}
   .arena[data-sport="kabaddi"] .team-1 .marker-label{left:calc(100% + 4px);right:auto;text-align:left}
   .movement-origin{display:none}
+}
+
+.match-watch-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 100dvh;
+  height: 100dvh;
+}
+
+.match-watch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-height: 0;
+  max-width: none;
+  padding: 0;
+  background: #000;
+}
+
+.match-watch-open {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+}
+
+.match-watch-video { position: relative; min-width: 0; min-height: 0; }
+.match-watch .youtube-player { width: 100%; height: 100%; }
+.match-watch-live {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: #b91c1c;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.match-watch-toggle {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 1;
+  min-height: 44px;
+  background: #14202a;
+}
+
+.match-watch-tactics:not([hidden]) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(min-content, 1fr);
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.match-watch-tactics > section {
+  min-height: 0;
+  overflow: auto;
+}
+
+.match-watch-field {
+  padding: 14px;
+  background: #0d191f;
+}
+
+.match-watch-field h2 { font-size: 15px; }
+.match-watch-field p { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.match-watch-field .match-watch-shape { color: var(--text); font-weight: 650; }
+.match-watch-field .arena { margin-top: 8px; }
+.match-watch-tactics > .tactical-box {
+  position: static;
+  width: auto;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.match-watch-shell:has(.match-watch-tactics:not([hidden]) .tactical-box details[open]) {
+  height: auto;
+}
+
+@media (max-width: 920px) {
+  .match-watch-shell:has(.match-watch-open) { height: auto; }
+
+  .match-watch-open {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .match-watch-open .match-watch-video {
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+  }
+
+  .match-watch-tactics:not([hidden]) {
+    grid-template-rows: auto auto;
+    border-left: 0;
+  }
 }

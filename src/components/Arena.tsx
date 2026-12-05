@@ -75,9 +75,10 @@ function TeamShape({sport,frame}:{sport:Sport;frame:Frame}) {
   </g>;
 }
 
-export function Arena({sport,frame,previous,selected,onSelect}:{sport:Sport;frame:Frame;previous:Frame;selected:string|null;onSelect:(player:Player,anchor:HTMLButtonElement)=>void}) {
+export function Arena({sport,frame,previous,selected,onSelect}:{sport:Sport;frame:Frame;previous:Frame;selected:string|null;onSelect?:(player:Player,anchor:HTMLButtonElement)=>void}) {
   const uid=useId();
   const movements=fieldMovements(frame,previous);
+  const Marker=onSelect?'button':'span';
   return <div className="arena" data-sport={sport}>
     <svg viewBox="0 0 770 500" className="surface" aria-hidden="true">
       <defs><marker id={uid+'-arrow'} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#c1abff"/></marker></defs>
@@ -89,10 +90,10 @@ export function Arena({sport,frame,previous,selected,onSelect}:{sport:Sport;fram
         {sport==='cricket'&&<text className="movement-origin" x={from.x} y={from.y-20}>Was {from.role}</text>}
       </g>)}
     </svg>
-    {frame.players.map(p=><button key={p.id} id={`player-marker-${p.id}`} className={`marker team-${p.team} ${selected===p.id?'selected':''} ${movements.some(m=>m.to.id===p.id)?'moved':''}`}
-      style={{left:p.x/770*100+'%',top:p.y/500*100+'%'}} onClick={event=>onSelect(p,event.currentTarget)} aria-label={`${p.name}, ${p.role}`} aria-haspopup="dialog" aria-expanded={p.id===selected} aria-controls={p.id===selected?'player-profile':undefined} title={`${p.name} · ${p.role}`}>
+    {frame.players.map(p=><Marker key={p.id} id={`player-marker-${p.id}`} className={`marker team-${p.team} ${selected===p.id?'selected':''} ${movements.some(m=>m.to.id===p.id)?'moved':''}`}
+      style={{left:p.x/770*100+'%',top:p.y/500*100+'%'}} onClick={onSelect ? event=>{if(event.currentTarget instanceof HTMLButtonElement) onSelect(p,event.currentTarget);} : undefined} aria-label={`${p.name}, ${p.role}`} role={onSelect?undefined:'img'} aria-haspopup={onSelect?'dialog':undefined} aria-expanded={onSelect?p.id===selected:undefined} aria-controls={p.id===selected?'player-profile':undefined} title={`${p.name} · ${p.role}`}>
       <span className="marker-disc">{p.number}</span>
       <span className="marker-label">{p.shortName ?? p.name.replace(/ III$/, '').split(' ').at(-1)}<small>{p.role.split(' · ')[0]}</small></span>
-    </button>)}
+    </Marker>)}
   </div>;
 }
