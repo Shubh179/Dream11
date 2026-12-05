@@ -12,4 +12,4 @@ export const catalog: Record<Sport, {name:string; venue:string; color:string; de
   badminton: {name:'Badminton',venue:'Court map',color:'#c9a3ff',description:'Track court coverage through rallies and rotations.',scenarios:badminton},
   kabaddi: {name:'Kabaddi',venue:'Mat map',color:'#f487a9',description:'Break down raids and coordinated defensive chains.',scenarios:kabaddi},
 };
-export const sports = Object.keys(catalog) as Sport[];
+export const sports = ['cricket', 'football', 'basketball', 'badminton'] as const satisfies readonly Sport[];
